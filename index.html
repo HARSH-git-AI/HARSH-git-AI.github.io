@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<!--
+  TODO before publishing:
+  1. LinkedIn and GitHub URLs: search for data-todo="link" and paste the real profile links.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harsh Vijay Patil · Robotics, AI & Manufacturing</title>
+  <meta name="description"
+    content="Harsh Vijay Patil: Robotics and AI undergraduate at KJSSE. Research intern on the OptiLAM laser lamination system at IIT Bombay, CNC machine builder, ROS 2 and Gazebo.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Harsh Vijay Patil, back to top">
+      <svg viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3" y="15" width="20" height="4" fill="#a4835a" />
+        <rect x="3" y="10" width="20" height="4" fill="#c4a273" />
+        <rect x="3" y="5" width="20" height="4" fill="#efe4cc" />
+        <line x1="1" y1="7" x2="25" y2="7" stroke="#e0391f" stroke-width="1.4" />
+      </svg>
+      HVP
+    </a>
+    <nav aria-label="Sections">
+      <a href="#path">Path</a>
+      <a href="#optilam" class="keep">OptiLAM</a>
+      <a href="#ros">ROS 2</a>
+      <a href="#cnc">CNC</a>
+      <a href="#crop">Crop AI</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+    <button class="laser-toggle" type="button" aria-pressed="true"
+      title="Turn the laser-dot cursor on or off"><i></i>Laser cursor</button>
+  </header>
+
+  <aside class="rail" aria-label="Build progress">
+    <span class="z" id="rail-z">z 0.20 mm</span>
+    <ol id="rail-list"></ol>
+    <span>BUILD</span>
+  </aside>
+
+  <main id="main">
+
+    <!-- ============ LAYER 01 · HERO ============ -->
+    <section class="sheet hero" id="top" data-layer="Start">
+      <div class="layer-head"><span><b>Layer 01</b></span><span class="lh-title">Build start</span><span>z = 0.20
+          mm</span></div>
+      <div class="cut"></div>
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Robotics &amp; AI · Manufacturing systems · Mumbai</p>
+          <h1>Harsh Vijay <span class="last">Patil</span></h1>
+          <p class="lead">I work where robots meet manufacturing. At IIT Bombay I research a laser system that builds 3D
+            parts from stacked sheets of kraft paper. Before that I built a CNC laser engraver, and I simulate ROS 2
+            robots in Gazebo.</p>
+          <p class="muted small">This site is laid out the same way: one sheet per section, cut and stacked as you
+            scroll.</p>
+          <div class="ctas">
+            <a class="btn" href="#optilam">See the work
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg></a>
+            <a class="btn ghost" href="assets/docs/Harsh_Patil_Resume.pdf" download>Download résumé</a>
+          </div>
+        </div>
+        <figure class="stack-fig" aria-label="Animation: a laser traces each layer of a part and stacks it on the last">
+          <canvas id="hero-stack" width="920" height="920"></canvas>
+          <figcaption><span id="hero-layer">layer 1 / 12</span><span>real OptiLAM layers</span></figcaption>
+        </figure>
+      </div>
+      <div class="proof">
+        <div class="gauge">
+          <div class="num"><span data-count="9.9075" data-decimals="4">9.9075</span><small> /10</small></div>
+          <div class="lbl">CGPI · B.Tech Robotics &amp; AI</div>
+        </div>
+        <div class="plaque"><span class="rank">1<sup>st</sup></span><strong>Rank, diploma</strong>Mechatronics
+          Engineering, Indo German Tool Room, Aurangabad</div>
+        <div class="plaque"><span class="rank">2<sup>nd</sup></span><strong>Rank, final-year project</strong>CNC laser
+          engraving machine, diploma projects</div>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 02 · TOOLPATH ============ -->
+    <section class="sheet" id="path" data-layer="Path">
+      <div class="layer-head"><span><b>Layer 02</b></span><span class="lh-title">Toolpath · education &amp;
+          experience</span><span>z = 0.40 mm</span></div>
+      <div class="cut"></div>
+      <h2>The toolpath so far</h2>
+      <p class="lead" style="margin:12px 0 34px">From a mechatronics diploma to research labs at IIT Bombay. The line
+        burns in as you scroll.</p>
+      <div class="path" id="toolpath">
+        <div class="burn"></div>
+        <article class="step">
+          <div class="when"><b>N10</b>2021–2024</div>
+          <div class="node"></div>
+          <div>
+            <h3>Diploma, Mechatronics Engineering <span class="badge">1st rank</span></h3>
+            <p class="org">Indo German Tool Room, Aurangabad · 85.92%</p>
+            <ul>
+              <li>Final-year project: a 3-axis CNC laser engraving machine, ranked 2nd among diploma projects.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="when"><b>N20</b>2024–2027</div>
+          <div class="node"></div>
+          <div>
+            <h3>B.Tech, Robotics &amp; Artificial Intelligence</h3>
+            <p class="org">K. J. Somaiya School of Engineering, Mumbai · CGPI 9.9075</p>
+            <ul>
+              <li>Honors in Computer Aided Engineering, taken alongside the B.Tech.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="when"><b>N30</b>Dec 2024 – Jan 2025</div>
+          <div class="node"></div>
+          <div>
+            <h3>Project Intern, Rapid Manufacturing Lab</h3>
+            <p class="org">Dept. of Mechanical Engineering, IIT Bombay · under Prof. K. P. Karunakaran</p>
+            <ul>
+              <li>Research on Wire Arc Additive Manufacturing (WAAM) and hybrid additive–subtractive manufacturing.</li>
+              <li>CAD models and fabrication planning for hybrid manufacturing experiments.</li>
+              <li>Prepared metallographic samples and ran SEM analysis of microstructure; analysed data in OriginLab and
+                ImageJ.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="when"><b>N40</b>Jan 2026 – now</div>
+          <div class="node"></div>
+          <div>
+            <h3>Research Intern, OptiLAM Project</h3>
+            <p class="org">IIT Bombay · laser-based Laminated Object Manufacturing</p>
+            <ul>
+              <li>Galvo scanner eccentricity and F-theta lens behaviour, and their effect on laser positioning.</li>
+              <li>Found and fixed a layer-shifting problem. <a href="#layer-shift">Bench note ↓</a></li>
+              <li>Nesting research: BLF, GA, BLF + GA and SA + BLF. <a href="#optilam">Project ↓</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="step">
+          <div class="when"><b>N50</b>May – Aug 2026</div>
+          <div class="node"></div>
+          <div>
+            <h3>AI &amp; NLP Intern, KisanAI</h3>
+            <p class="org">K. J. Somaiya School of Engineering (in-house)</p>
+            <ul>
+              <li>An AI voice assistant that gives farmers context-aware agricultural guidance.</li>
+              <li>LLMs with Retrieval-Augmented Generation (RAG) to ground answers in agricultural knowledge.</li>
+              <li>Speech processing and a weather API for multilingual, weather-aware voice answers.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 03 · OPTILAM ============ -->
+    <section class="sheet" id="optilam" data-layer="OptiLAM">
+      <div class="layer-head"><span><b>Layer 03</b></span><span class="lh-title">Project · B.Tech final year, with IIT
+          Bombay</span><span>z = 0.60 mm</span></div>
+      <div class="cut"></div>
+      <div class="proj-top">
+        <div>
+          <p class="kicker">Laminated Object Manufacturing · ongoing</p>
+          <h2>OptiLAM</h2>
+          <p class="lead">A laser cuts each layer of a 3D part out of kraft paper, and the layers are bonded in order
+            until the part stands up. My work is about where every layer goes on the sheet, and making sure each one
+            lands exactly on the one below.</p>
+          <ul class="tags">
+            <li class="hot">Genetic algorithms</li>
+            <li>BLF</li>
+            <li>Simulated annealing</li>
+            <li>NFP</li>
+            <li>HeuristicLab</li>
+            <li>SVG → NC code</li>
+            <li>EzCAD</li>
+            <li>Galvo laser</li>
+          </ul>
+        </div>
+        <figure class="media" style="aspect-ratio:16/10">
+          <video muted loop playsinline preload="none" poster="assets/img/optilam-machine.jpg"
+            data-src="assets/media/optilam-machine.mp4"
+            aria-label="The OptiLAM machine cutting and laminating layers, time-lapse"></video>
+          <figcaption>The OptiLAM machine cutting and laminating layers · time-lapse</figcaption>
+        </figure>
+      </div>
+
+      <div class="role">
+        <h4>What I did</h4>
+        <ul>
+          <li>Evaluated the existing GA nesting and found where it fell short on packing efficiency and placement.</li>
+          <li>Tuned the GA parameters, the fitness evaluation and the population initialisation to raise material
+            utilisation.</li>
+          <li>Built batch-based nesting with dynamic layer allocation, and automated SVG assembly and CNC-compatible NC
+            code generation.</li>
+          <li>Connected the optimised nesting output to the EzCAD laser workflow and ran it on the OptiLAM machine,
+            improving on the previous research implementation.</li>
+          <li>Implemented and compared No-Fit Polygon (NFP) and Bottom-Left Fill (BLF) placement in HeuristicLab.</li>
+        </ul>
+      </div>
+
+      <div class="sub"><span class="idx">03.1</span>
+        <h3>Nesting bench: pack the layers yourself</h3>
+      </div>
+      <p>These are real layer outlines from the OptiLAM Bracket job. Pick a strategy and run it: the goal is to fit
+        every layer into the shortest strip of paper, which means less waste. Bottom-Left Fill places parts in a fixed
+        order. GA + BLF and SA + BLF search for a better order and rotation, then let BLF do the placing.</p>
+      <div class="rig" id="nest">
+        <div class="rig-grid">
+          <canvas id="nest-canvas" width="640" height="560" aria-label="Paper strip with nested layers"></canvas>
+          <div>
+            <div class="row"><span class="lbl">Strategy</span></div>
+            <div class="row" role="group" aria-label="Strategy">
+              <button type="button" data-method="blf" aria-pressed="true">BLF</button>
+              <button type="button" data-method="ga" aria-pressed="false">GA + BLF</button>
+              <button type="button" data-method="sa" aria-pressed="false">SA + BLF</button>
+            </div>
+            <div class="row">
+              <button type="button" class="go" id="nest-run">▶ Run</button>
+              <button type="button" id="nest-shuffle" title="New random input order for all strategies">Shuffle input
+                order</button>
+            </div>
+            <div class="readout" style="margin-top:14px">
+              <div><span>Strip height</span><b id="n-h">--</b></div>
+              <div><span>Utilisation</span><b id="n-u" class="hot">--</b></div>
+              <div><span>Evaluations</span><b id="n-e">0</b></div>
+              <div><span>Time</span><b id="n-t">--</b></div>
+            </div>
+            <p class="lbl" style="margin:16px 0 4px">Best this session</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>Height</th>
+                  <th>Use</th>
+                  <th>Evals</th>
+                </tr>
+              </thead>
+              <tbody id="n-table">
+                <tr data-m="blf">
+                  <td>BLF</td>
+                  <td>--</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+                <tr data-m="ga">
+                  <td>GA + BLF</td>
+                  <td>--</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+                <tr data-m="sa">
+                  <td>SA + BLF</td>
+                  <td>--</td>
+                  <td>--</td>
+                  <td>--</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">19 layers on a 260 mm wide strip. Placement runs on a 4 mm grid with 90° rotations so it
+              fits in a browser; the project itself also evaluated No-Fit Polygon placement in HeuristicLab. Utilisation
+              = layer area ÷ strip area used.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" id="layer-shift"><span class="idx">03.2</span>
+        <h3>The layer shift, and how it was fixed</h3>
+      </div>
+      <p>Laminated parts only work if every layer lands on top of the one below it. During builds, layers were coming
+        out of line.</p>
+      <div class="bench">
+        <div>
+          <figure class="shift-fig" style="margin:0">
+            <svg id="shift-svg" viewBox="0 0 400 250" role="img"
+              aria-label="Side view of a stack of layers, misaligned before the fix and aligned after"></svg>
+            <div class="row" role="group" aria-label="Show stack">
+              <button type="button" data-shift="before" aria-pressed="true">Before</button>
+              <button type="button" data-shift="after" aria-pressed="false">After</button>
+              <span style="margin-left:auto">side view · illustration</span>
+            </div>
+          </figure>
+          <figure class="print" style="margin-top:26px;max-width:300px">
+            <a href="assets/img/optilam-layer-shift.jpg" target="_blank" rel="noopener"><img
+                src="assets/img/optilam-layer-shift.jpg" width="720" height="810" loading="lazy"
+                alt="Kraft-paper bracket layers from an early test, stacked visibly out of line with each other"></a>
+            <figcaption>The real problem · early test stack, layers out of line</figcaption>
+          </figure>
+        </div>
+        <dl>
+          <div>
+            <dt>Symptom</dt>
+            <dd>Layers were landing offset from the layer below, so the stacked part came out misaligned and print
+              quality varied from run to run.</dd>
+          </div>
+          <div>
+            <dt>What I looked at</dt>
+            <dd>How the laser spot is positioned: galvo scanner eccentricity errors and F-theta lens characteristics.
+              Then how the motion program and the laser file each decide where a layer sits on the paper.</dd>
+          </div>
+          <div>
+            <dt>Root cause</dt>
+            <dd>The NC program that moves the paper and the SVG the laser cuts worked out each layer's position
+              separately. The NC side placed layers from the GA's 4&nbsp;mm grid plus an offset read from each layer's
+              SVG. It matched parts to SVG files by guessing file names, fell back to a 100&nbsp;mm default when a file
+              was missing, and measured outlines from path end points only, missing the bulge of curved edges. So the
+              rollers stopped the paper slightly away from where the galvo cut each layer, by a different amount every
+              time.</dd>
+          </div>
+          <div>
+            <dt>Fix</dt>
+            <dd>I measured every layer's bounding box on a test sheet in both SVG and machine coordinates, which showed
+              exactly where the two disagreed. We then made the NC generator take each layer's centre from the same
+              assembled sheet SVG the laser cuts, with curve-aware bounding boxes, an explicit part-to-layer map from
+              the batch file, and hard errors instead of silent defaults. Five-part test patterns (rotated, horizontal
+              and vertical) were used to check the output.</dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd>Better layer alignment and more consistent prints.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="galvo">
+        <div>
+          <h4>Galvo scanner</h4>Two small mirrors on fast motors steer the laser beam across the sheet. Any geometric
+          error in how they turn, such as eccentricity, moves the spot away from where the toolpath says it should be.
+        </div>
+        <div>
+          <h4>F-theta lens</h4>Focuses the steered beam onto a flat field so the spot moves in proportion to the mirror
+          angle. Its behaviour across the field affects accuracy at the edges. The red dot that follows your cursor lags
+          a little, like a galvo mirror.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 04 · ROS 2 ============ -->
+    <section class="sheet" id="ros" data-layer="ROS 2 robot">
+      <div class="layer-head"><span><b>Layer 04</b></span><span class="lh-title">Project · personal</span><span>z = 0.80
+          mm</span></div>
+      <div class="cut"></div>
+      <div class="proj-top">
+        <div>
+          <p class="kicker">ROS 2 · Gazebo · OpenCV</p>
+          <h2>Line-following robot</h2>
+          <p class="lead">A differential-drive robot in Gazebo that follows a black line on a white floor using only its
+            camera. A Python ROS 2 node thresholds each frame, finds the line's centroid, and steers by how far it sits
+            from the image centre.</p>
+          <ul class="tags">
+            <li class="hot">ROS 2</li>
+            <li>Gazebo</li>
+            <li>URDF</li>
+            <li>Python</li>
+            <li>OpenCV</li>
+            <li>CvBridge</li>
+            <li>/cmd_vel</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h4>What I built</h4>
+          <ul>
+            <li>A URDF model: chassis, two driven wheels, a caster, and a front camera angled at the floor.</li>
+            <li>A Python ROS 2 node using CvBridge and OpenCV: grayscale, inverse binary threshold, image moments for
+              the centroid.</li>
+            <li>Error = centroid − image centre, turned into <span class="mono">linear.x</span> and <span
+                class="mono">angular.z</span> on <span class="mono">/cmd_vel</span>.</li>
+            <li>Closed-loop control in simulation: camera, ROS 2 topics, differential drive and the Gazebo world working
+              together.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub"><span class="idx">04.1</span>
+        <h3>Run the same loop in your browser</h3>
+      </div>
+      <p>This mirrors the node's pipeline step for step: the camera view is cut from the floor in front of the robot,
+        thresholded, and the centroid sets the steering. Pick a track, or draw your own on the floor.</p>
+      <div class="rig" id="lf">
+        <div class="rig-grid">
+          <div>
+            <canvas id="lf-world" width="900" height="600" aria-label="Top view of the robot and track"></canvas>
+            <div class="row" style="margin-top:10px">
+              <button type="button" class="go" id="lf-run">❚❚ Pause</button>
+              <button type="button" id="lf-reset">Reset</button>
+              <span class="lbl" style="margin-left:6px">Track</span>
+              <button type="button" data-track="oval" aria-pressed="true">Oval</button>
+              <button type="button" data-track="lobe" aria-pressed="false">Curves</button>
+              <button type="button" data-track="draw" aria-pressed="false">✎ Draw</button>
+            </div>
+            <p class="note" id="lf-hint">Draw mode: drag on the floor to lay down a line, then let go.</p>
+            <div class="row" style="margin-top:8px;gap:8px 18px">
+              <span class="row"><label class="lbl" for="lf-thr">threshold</label><input id="lf-thr" type="range"
+                  min="40" max="200" value="100"><span id="lf-thr-v">100</span></span>
+              <span class="row"><label class="lbl" for="lf-speed">linear.x</label><input id="lf-speed" type="range"
+                  min="5" max="40" value="20"><span id="lf-speed-v">0.20</span></span>
+              <span class="row"><label class="lbl" for="lf-gain">steer gain</label><input id="lf-gain" type="range"
+                  min="1" max="12" value="5"><span id="lf-gain-v">0.005</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="row"><span class="lbl">/camera/image_raw</span><span style="margin-left:auto" class="row"
+                role="group" aria-label="Camera view">
+                <button type="button" data-view="raw" aria-pressed="false">BGR</button>
+                <button type="button" data-view="gray" aria-pressed="false">Gray</button>
+                <button type="button" data-view="bin" aria-pressed="true">Threshold</button></span></div>
+            <canvas id="lf-cam" width="320" height="240" style="margin-top:8px" aria-label="Robot camera view"></canvas>
+            <div class="readout" style="margin-top:10px">
+              <div><span>centroid cx</span><b id="lf-cx">--</b></div>
+              <div><span>error (px)</span><b id="lf-err" class="hot">--</b></div>
+              <div><span>linear.x</span><b id="lf-v">--</b></div>
+              <div><span>angular.z</span><b id="lf-w">--</b></div>
+              <div><span>v_L / v_R</span><b id="lf-wheels">--</b></div>
+              <div><span>/odom x, y, yaw</span><b id="lf-odom" style="font-size:12.5px">--</b></div>
+            </div>
+            <p class="note">Camera frame is 640 × 480 (shown at half size), so the image centre is x = 320. The slider
+              values are browser demo settings, not values from the original node. If no line is in view, this demo
+              publishes zero velocity.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub"><span class="idx">04.2</span>
+        <h3>How the pieces talk</h3>
+      </div>
+      <div class="flow">
+        <div><b>Gazebo camera</b><span>front, aimed at floor</span></div>
+        <div class="topic"><b>/camera/image_raw</b><span>sensor_msgs/Image</span></div>
+        <div><b>CvBridge</b><span>ROS → OpenCV BGR</span></div>
+        <div><b>Gray + threshold</b><span>THRESH_BINARY_INV</span></div>
+        <div><b>Moments</b><span>cx = m10 / m00</span></div>
+        <div><b>Error</b><span>cx − 320</span></div>
+        <div class="topic"><b>/cmd_vel</b><span>geometry_msgs/Twist</span></div>
+        <div><b>Diff drive</b><span>v_L, v_R</span></div>
+      </div>
+      <p class="muted small">Odometry comes back on <span class="mono">/odom</span> (nav_msgs/Odometry).</p>
+
+      <div class="model">
+        <svg viewBox="0 0 420 300" role="img"
+          aria-label="URDF top view: chassis, left and right wheels on continuous joints, caster, and camera on a fixed joint at the front">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#8e6c41" stroke-width="1.2" />
+            </pattern>
+          </defs>
+          <path d="M262 150 L388 92 L388 208 Z" fill="rgba(224,57,31,.08)" stroke="#e0391f" stroke-dasharray="4 4" />
+          <rect x="110" y="90" width="150" height="120" rx="6" fill="#e6d7b8" stroke="#2a2118" stroke-width="2" />
+          <rect x="128" y="64" width="56" height="20" rx="3" fill="url(#hatch)" stroke="#2a2118" stroke-width="2" />
+          <rect x="128" y="216" width="56" height="20" rx="3" fill="url(#hatch)" stroke="#2a2118" stroke-width="2" />
+          <circle cx="232" cy="150" r="10" fill="#c4a273" stroke="#2a2118" stroke-width="2" />
+          <rect x="250" y="138" width="16" height="24" fill="#2a2118" />
+          <line x1="156" y1="74" x2="156" y2="226" stroke="#e0391f" stroke-width="1.2" stroke-dasharray="3 3" />
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a4936">
+            <text x="120" y="56">left_wheel · continuous</text>
+            <text x="120" y="254">right_wheel · continuous</text>
+            <text x="130" y="154">chassis</text>
+            <text x="206" y="182">caster</text>
+            <text x="272" y="132">camera · fixed</text>
+            <text x="300" y="232" fill="#e0391f">field of view</text>
+            <text x="162" y="120" fill="#e0391f">L</text>
+            <text x="10" y="154">← rear</text>
+            <text x="372" y="22">front →</text>
+          </g>
+        </svg>
+        <div>
+          <h4>Differential drive</h4>
+          <p class="muted" style="margin-top:6px">Two independently driven wheels and a caster for support. Equal wheel
+            speeds drive straight; a speed difference curves the path.</p>
+          <div class="eq">v = (v<sub>R</sub> + v<sub>L</sub>) / 2<br>ω = (v<sub>R</sub> − v<sub>L</sub>) / L</div>
+          <p class="muted small">L is the distance between the driven wheels. A line right of centre gives a positive
+            error and a negative <span class="mono">angular.z</span>, which turns the robot right toward the line.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 05 · CNC ============ -->
+    <section class="sheet" id="cnc" data-layer="CNC engraver">
+      <div class="layer-head"><span><b>Layer 05</b></span><span class="lh-title">Project · diploma final
+          year</span><span>z = 1.00 mm</span></div>
+      <div class="cut"></div>
+      <div class="proj-top" style="margin-bottom:24px">
+        <div>
+          <p class="kicker">Machine design · motion control</p>
+          <h2>CNC laser engraving machine</h2>
+          <span class="stamp">2nd rank · diploma projects</span>
+          <p class="lead">A 3-axis laser engraver designed and built from scratch: frame, motion, electronics and laser.
+            Ranked 2nd among diploma final-year projects for innovation and overall performance.</p>
+        </div>
+        <table class="specs">
+          <tr>
+            <th>Work envelope</th>
+            <td>500 × 500 × 500 mm, 3-axis</td>
+          </tr>
+          <tr>
+            <th>Controller</th>
+            <td>Arduino Uno running GRBL firmware</td>
+          </tr>
+          <tr>
+            <th>Motion</th>
+            <td>Stepper motors and drivers</td>
+          </tr>
+          <tr>
+            <th>Laser</th>
+            <td>5.5 W diode laser</td>
+          </tr>
+          <tr>
+            <th>My part</th>
+            <td>Mechanical design, electronics integration, calibration and performance testing for reliable, repeatable
+              motion</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sub"><span class="idx">05.1</span>
+        <h3>The machine</h3>
+      </div>
+      <div class="prints prints-machine">
+        <figure class="print">
+          <a href="assets/img/cnc-cad.jpg" target="_blank" rel="noopener"><img src="assets/img/cnc-cad.jpg" width="1170"
+              height="728" loading="lazy"
+              alt="CAD model of the 3-axis gantry: aluminium extrusion uprights, linear rails, two stepper motors and a lead-screw Z axis on a base plate"></a>
+          <figcaption>CAD model · extrusion frame, linear rails, stepper drives, lead-screw Z axis</figcaption>
+        </figure>
+        <figure class="print">
+          <a href="assets/img/cnc-carriage.jpg" target="_blank" rel="noopener"><img src="assets/img/cnc-carriage.jpg"
+              width="655" height="411" loading="lazy"
+              alt="Close-up of a carriage with a toothed belt, idler bearings and a limit switch"></a>
+          <figcaption>Carriage close-up · belt drive, idlers, limit switch</figcaption>
+        </figure>
+      </div>
+
+      <div class="sub"><span class="idx">05.2</span>
+        <h3>What it makes</h3>
+      </div>
+      <div class="prints prints-output">
+        <figure class="print">
+          <a href="assets/img/cnc-plate-1.jpg" target="_blank" rel="noopener"><img src="assets/img/cnc-plate-1.jpg"
+              width="1400" height="630" loading="lazy"
+              alt="Laser-engraved metal machine nameplate with a logo, company name, model number and machine description"></a>
+          <figcaption>Engraved output · machine nameplate</figcaption>
+        </figure>
+        <figure class="print">
+          <a href="assets/img/cnc-plate-2.jpg" target="_blank" rel="noopener"><img src="assets/img/cnc-plate-2.jpg"
+              width="1156" height="520" loading="lazy"
+              alt="Laser-engraved steel nameplate with a gear logo, company name and model number"></a>
+          <figcaption>Engraved output · nameplate with gear logo</figcaption>
+        </figure>
+      </div>
+
+      <div class="sub"><span class="idx">05.3</span>
+        <h3>Watch a job run</h3>
+      </div>
+      <div class="rig">
+        <div class="rig-grid">
+          <canvas id="cnc-canvas" width="640" height="520"
+            aria-label="Top view of the gantry engraving a gear outline"></canvas>
+          <div>
+            <div class="row"><span class="lbl">GRBL stream</span><span style="margin-left:auto" id="cnc-pos">X0.00
+                Y0.00</span></div>
+            <div class="gcode" id="cnc-gcode" aria-live="off"></div>
+            <div class="readout" style="margin-top:10px">
+              <div><span>Laser</span><b id="cnc-laser">OFF</b></div>
+              <div><span>Feed</span><b>1200 mm/min</b></div>
+              <div><span>Line</span><b id="cnc-line">0</b></div>
+            </div>
+            <div class="row" style="margin-top:10px"><button type="button" id="cnc-restart">↺ New job</button></div>
+            <p class="note">An illustrative job made in the browser: a gear outline converted to G-code and streamed
+              line by line, the way GRBL takes it. The bed shows the machine's 500 × 500 mm working area.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 06 · CROP ============ -->
+    <section class="sheet" id="crop" data-layer="Crop AI">
+      <div class="layer-head"><span><b>Layer 06</b></span><span class="lh-title">Project · hackathon</span><span>z =
+          1.20 mm</span></div>
+      <div class="cut"></div>
+      <div class="proj-top">
+        <div>
+          <p class="kicker">IoT · machine learning</p>
+          <h2>Crop recommendation from soil sensors</h2>
+          <p class="lead">Sensors in the soil feed a Random Forest that suggests what to plant. I handled the sensing
+            side and trained the classifier.</p>
+          <div class="sensors" aria-label="Sensor inputs">
+            <span>pH</span><span>N</span><span>P</span><span>K</span><span>Temperature</span><span>Humidity</span><span>Soil
+              moisture</span><span>EC</span>
+          </div>
+          <div class="arrow-row"><span class="box">8 readings</span><i>→</i><span
+              class="box">Preprocess</span><i>→</i><span class="box dark">Random Forest</span><i>→</i><span
+              class="box">Crop</span></div>
+          <div class="role" style="margin-top:24px">
+            <h4>What I did</h4>
+            <ul>
+              <li>Interfaced the soil and environmental sensors: pH, NPK, temperature, humidity, soil moisture and
+                electrical conductivity.</li>
+              <li>Built the data acquisition workflow that collects the measurements.</li>
+              <li>Preprocessed the data and trained a Random Forest classifier in Python with scikit-learn: about 95%
+                accuracy on a synthetic dataset.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media" style="aspect-ratio:404/720;max-width:340px;justify-self:center;width:100%">
+          <video muted loop playsinline preload="none" poster="assets/img/crop-app.jpg"
+            data-src="assets/media/crop-app.mp4" aria-label="Demo of the crop recommendation app"></video>
+          <figcaption>App demo · crop recommendation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ LAYER 07 · SKILLS ============ -->
+    <section class="sheet" id="skills" data-layer="Skills">
+      <div class="layer-head"><span><b>Layer 07</b></span><span class="lh-title">Spec sheet</span><span>z = 1.40
+          mm</span></div>
+      <div class="cut"></div>
+      <h2 style="margin-bottom:26px">Spec sheet</h2>
+      <div class="skills">
+        <section>
+          <h4>Robotics &amp; simulation</h4>
+          <ul class="tags">
+            <li>ROS 2</li>
+            <li>Gazebo</li>
+            <li>URDF</li>
+            <li>OpenCV</li>
+            <li>Motion control</li>
+            <li>Machine calibration</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Manufacturing &amp; automation</h4>
+          <ul class="tags">
+            <li>CNC machining</li>
+            <li>Additive manufacturing</li>
+            <li>PLC · Siemens TIA Portal</li>
+            <li>SCADA</li>
+            <li>HMI</li>
+            <li>Metallography</li>
+            <li>SEM</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Hardware &amp; embedded</h4>
+          <ul class="tags">
+            <li>Arduino</li>
+            <li>ESP32</li>
+            <li>Raspberry Pi</li>
+            <li>Steppers &amp; drivers</li>
+            <li>Diode &amp; galvo lasers</li>
+            <li>Sensor interfacing</li>
+          </ul>
+        </section>
+        <section>
+          <h4>AI / ML</h4>
+          <ul class="tags">
+            <li>Machine learning</li>
+            <li>Deep learning</li>
+            <li>Computer vision</li>
+            <li>LLMs</li>
+            <li>RAG</li>
+            <li>scikit-learn</li>
+            <li>PyTorch</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Programming &amp; data</h4>
+          <ul class="tags">
+            <li>Python</li>
+            <li>C</li>
+            <li>NumPy</li>
+            <li>Pandas</li>
+            <li>MATLAB</li>
+            <li>OriginLab</li>
+          </ul>
+        </section>
+        <section>
+          <h4>CAD &amp; engineering tools</h4>
+          <ul class="tags">
+            <li>Fusion 360</li>
+            <li>AutoCAD</li>
+            <li>ANSYS</li>
+            <li>SolidCAM</li>
+            <li>HeuristicLab</li>
+          </ul>
+        </section>
+      </div>
+      <h4 style="margin:30px 0 8px">Certifications</h4>
+      <ul class="certs">
+        <li>Applied Machine Learning in Python, University of Michigan (Coursera), 2026</li>
+        <li>The Raspberry Pi Platform and Python Programming for the Raspberry Pi, UC Irvine (Coursera), 2026</li>
+        <li>Conversational English Skills, Tsinghua University (Coursera), 2026</li>
+        <li>Python Programming, 40-hour course, 2023</li>
+        <li>Additive Manufacturing, 2024</li>
+        <li>One-week drone workshop, Drone School India</li>
+      </ul>
+    </section>
+
+    <!-- ============ LAYER 08 · CONTACT ============ -->
+    <section class="sheet contact" id="contact" data-layer="Contact">
+      <div class="layer-head"><span><b>Layer 08</b></span><span class="lh-title">Build complete</span><span>z = 1.60
+          mm</span></div>
+      <div class="cut"></div>
+      <div class="contact-grid">
+        <div>
+          <p class="kicker">Open to robotics R&amp;D and manufacturing automation roles</p>
+          <h2>Let's build the next layer.</h2>
+          <p class="lead" style="margin-top:16px">Interested in robotics research, system identification and
+            manufacturing automation. Based in Mumbai.</p>
+        </div>
+        <ul class="links">
+          <li><a href="mailto:harshpatil18072004@gmail.com">Email <span>harshpatil18072004@gmail.com</span></a></li>
+          <li><a href="#" data-todo="link">LinkedIn <span>↗</span></a></li>
+          <li><a href="#" data-todo="link">GitHub <span>↗</span></a></li>
+          <li><a href="assets/docs/Harsh_Patil_Resume.pdf" download>Résumé <span>PDF ↓</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Harsh Vijay Patil · cut on a 4 mm grid, laminated in the browser</footer>
+
+  <script src="assets/js/nest-parts.js"></script>
+  <script src="assets/js/hero-layers.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/nesting.js"></script>
+  <script src="assets/js/line-follower.js"></script>
+  <script src="assets/js/engraver.js"></script>
+</body>
+
+</html>

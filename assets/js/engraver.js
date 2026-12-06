@@ -1,4 +1,4 @@
-// CNC laser engraver: a 500 x 500 mm gantry streams GRBL-style G-code and burns a gear outline.
+// CNC laser engraver: a 500 x 500 mm gantry streams GRBL-style G-code and engraves a nameplate.
 (function () {
   'use strict';
   var cv = document.getElementById('cnc-canvas'); if (!cv) return;
@@ -14,10 +14,10 @@
   function px(x, y) { return [X0 + x * S, Y0 + (BED - y) * S]; }
   function f(n) { return n.toFixed(2); }
 
-  /* ---------- job: gear outline + bore + lightening holes ---------- */
-  var variant = 0, prog, lines;
-  function circle(cx, cy, r, n, a0) {
-    var p = []; for (var i = 0; i <= n; i++) { var a = (a0 || 0) + i / n * Math.PI * 2; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p;
+  /* ---------- job: nameplate (gear logo + name + address line, no numbers) ---------- */
+  var prog, lines;
+  function circle(cx, cy, r, n) {
+    var p = []; for (var i = 0; i <= n; i++) { var a = i / n * Math.PI * 2; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p;
   }
   function gear(cx, cy, teeth, ro, rr) {
     var p = [], per = Math.PI * 2 / teeth;
@@ -30,30 +30,76 @@
     }
     p.push(p[0]); return p;
   }
-  function buildJob() {
-    var teeth = [14, 12, 16, 10][variant % 4], holes = [6, 5, 4, 3][variant % 4];
-    var paths = [gear(250, 250, teeth, 150, 126), circle(250, 250, 38, 36)];
-    for (var h = 0; h < holes; h++) {
-      var a = h / holes * Math.PI * 2 + Math.PI / 2;
-      paths.push(circle(250 + 82 * Math.cos(a), 250 + 82 * Math.sin(a), 20, 24));
+  function plate(x0, y0, x1, y1, r) {
+    var p = [], c = [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180], [x1 - r, y0 + r, 270]];
+    c.forEach(function (k) {
+      for (var i = 0; i <= 6; i++) { var a = (k[2] + i * 15) * Math.PI / 180; p.push([k[0] + r * Math.cos(a), k[1] + r * Math.sin(a)]); }
+    });
+    p.push(p[0]); return p;
+  }
+  // stroke font on a unit box (x 0..1 across the glyph, y 0..1 up)
+  var ell = []; for (var ei = 0; ei <= 24; ei++) { var ea = ei / 24 * Math.PI * 2; ell.push([.5 + .5 * Math.cos(ea), .5 + .5 * Math.sin(ea)]); }
+  var bowl = [[0, 0], [0, 1], [.7, 1], [.95, .9], [1, .75], [.95, .6], [.7, .5], [0, .5]];
+  var GL = {
+    V: [[[0, 1], [.5, 0], [1, 1]]],
+    A: [[[0, 0], [.5, 1], [1, 0]], [[.2, .35], [.8, .35]]],
+    P: [bowl],
+    R: [bowl, [[.45, .5], [1, 0]]],
+    E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, .5], [.8, .5]]],
+    X: [[[0, 1], [1, 0]], [[1, 1], [0, 0]]],
+    T: [[[0, 1], [1, 1]], [[.5, 1], [.5, 0]]],
+    U: [[[0, 1], [0, .25], [.15, .05], [.5, 0], [.85, .05], [1, .25], [1, 1]]],
+    S: [[[1, .9], [.7, 1], [.3, 1], [0, .85], [0, .68], [.3, .52], [.7, .45], [1, .3], [1, .12], [.7, 0], [.3, 0], [0, .1]]],
+    I: [[[.5, 1], [.5, 0]]],
+    O: [ell],
+    N: [[[0, 0], [0, 1], [1, 0], [1, 1]]],
+    L: [[[0, 1], [0, 0], [1, 0]]],
+    M: [[[0, 0], [0, 1], [.5, .4], [1, 1], [1, 0]]],
+    D: [[[0, 0], [0, 1], [.6, 1], [.9, .85], [1, .5], [.9, .15], [.6, 0], [0, 0]]],
+    C: [[[1, .85], [.7, 1], [.3, 1], [0, .8], [0, .2], [.3, 0], [.7, 0], [1, .15]]],
+    J: [[[1, 1], [1, .2], [.85, .05], [.5, 0], [.15, .05], [0, .25]]],
+    G: [[[1, .85], [.7, 1], [.3, 1], [0, .8], [0, .2], [.3, 0], [.7, 0], [1, .15], [1, .45], [.55, .45]]],
+    ',': [[[.6, .15], [.3, -.2]]]
+  };
+  var GW = { I: .3, ',': .3, ' ': .6 }, GAP = .22;
+  function text(str, x, y, h, width, w, label) {       // fit the string to `width` mm, `h` mm tall
+    var units = 0, i; for (i = 0; i < str.length; i++) units += (GW[str[i]] || 1) + GAP; units -= GAP;
+    var u = width / units, out = [], cx = x;
+    for (i = 0; i < str.length; i++) {
+      var ch = str[i], gw = (GW[ch] || 1) * u;
+      (GL[ch] || []).forEach(function (st) {
+        out.push({ pts: st.map(function (q) { return [cx + q[0] * gw, y + q[1] * h]; }), w: w, label: label });
+      });
+      cx += gw + GAP * u;
     }
+    return out;
+  }
+  function buildJob() {
+    var paths = [{ pts: plate(80, 150, 420, 340, 14), w: 1.5, label: 'plate outline' }];
+    paths.push({ pts: gear(150, 265, 12, 52, 43), w: 2, label: 'gear logo' });
+    paths.push({ pts: circle(150, 265, 31, 36), w: 2 }, { pts: circle(150, 265, 15, 24), w: 2 });
+    paths = paths.concat(text('VAPA', 215, 252, 62, 188, 5, 'name'));
+    paths = paths.concat(text('EXTRUSION SOLUTIONS', 215, 218, 18, 190, 2.4, 'tagline'));
+    paths = paths.concat(text('MIDC AREA, JALGAON', 110, 176, 14, 280, 2.2, 'address'));
     prog = []; lines = [];
     function emit(text, op) { lines.push(text); op.i = lines.length - 1; prog.push(op); }
-    emit('; gear_' + teeth + 't.nc · illustrative job', { t: 'nop' });
+    emit('; vapa_nameplate.nc · illustrative job', { t: 'nop' });
     emit('G21 ; millimetres', { t: 'nop' });
     emit('G90 ; absolute coordinates', { t: 'nop' });
     emit('M4 S0 ; laser mode, beam off', { t: 'laser', on: false });
-    paths.forEach(function (pts) {
+    var lastLabel = '';
+    paths.forEach(function (path) {
+      var pts = path.pts;
+      if (path.label && path.label !== lastLabel) { emit('; ' + path.label, { t: 'nop' }); lastLabel = path.label; }
       emit('G0 X' + f(pts[0][0]) + ' Y' + f(pts[0][1]), { t: 'move', x: pts[0][0], y: pts[0][1], burn: false });
       emit('S800', { t: 'laser', on: true });
       for (var i = 1; i < pts.length; i++) {
-        emit('G1 X' + f(pts[i][0]) + ' Y' + f(pts[i][1]) + (i === 1 ? ' F1200' : ''), { t: 'move', x: pts[i][0], y: pts[i][1], burn: true });
+        emit('G1 X' + f(pts[i][0]) + ' Y' + f(pts[i][1]) + (i === 1 ? ' F1200' : ''), { t: 'move', x: pts[i][0], y: pts[i][1], burn: true, w: path.w });
       }
       emit('S0', { t: 'laser', on: false });
     });
     emit('M5 ; laser off', { t: 'laser', on: false });
     emit('G0 X0 Y0 ; home', { t: 'move', x: 0, y: 0, burn: false });
-    variant++;
   }
 
   /* ---------- machine state ---------- */
@@ -69,6 +115,12 @@
       for (var x = 0; x <= BED * S; x += 20) bctx.lineTo(X0 + x, y + Math.sin((x + i * 37) / 53) * 2.2);
       bctx.stroke();
     }
+    // steel plate being engraved
+    var p0 = px(80, 340), p1 = px(420, 150), sg = bctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+    sg.addColorStop(0, '#c9ccd0'); sg.addColorStop(.5, '#9ea3a8'); sg.addColorStop(1, '#bfc3c7');
+    bctx.fillStyle = sg; bctx.beginPath();
+    plate(80, 150, 420, 340, 14).forEach(function (q, i) { var c = px(q[0], q[1]); i ? bctx.lineTo(c[0], c[1]) : bctx.moveTo(c[0], c[1]); });
+    bctx.closePath(); bctx.fill();
   }
   function restart() {
     buildJob(); bedTexture();
@@ -101,7 +153,7 @@
       else { head.x += dx / d * stepLen; head.y += dy / d * stepLen; budget = 0; }
       if (op.burn && laser) {
         var to = px(head.x, head.y);
-        bctx.strokeStyle = '#3a2210'; bctx.lineWidth = 2; bctx.lineCap = 'round';
+        bctx.strokeStyle = '#17120e'; bctx.lineWidth = (op.w || 2) * S; bctx.lineCap = 'round';
         bctx.beginPath(); bctx.moveTo(from[0], from[1]); bctx.lineTo(to[0], to[1]); bctx.stroke();
       }
     }
